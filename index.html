@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Glorybyte — One standard: Excellence.">
+  <title>Glorybyte | One standard: Excellence.</title>
+
+  <style>
+    :root {
+      --black: #080808;
+      --black-soft: #11100d;
+      --gold: #c9a45c;
+      --gold-light: #ead39a;
+      --white: #f5f2eb;
+      --muted: #b7b0a2;
+      --line: rgba(201, 164, 92, 0.24);
+      --content-width: 1240px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      min-height: 100vh;
+      padding-bottom: 84px;
+      color: var(--white);
+      background-color: var(--black);
+      background-image: url("assets/GlorybyteLogo_Background2.png");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 10;
+      height: 82px;
+      display: flex;
+      align-items: center;
+      padding: 0 clamp(22px, 6vw, 88px);
+      background: rgba(7, 7, 7, 0.82);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      border: 0;
+      background: transparent;
+      color: var(--gold-light);
+      cursor: pointer;
+      font: inherit;
+      font-size: 1.12rem;
+      font-weight: 750;
+      letter-spacing: 0.19em;
+      text-transform: uppercase;
+      transition: color 180ms ease, opacity 180ms ease;
+    }
+
+    .brand:hover {
+      color: #fff0c8;
+    }
+
+    .brand-mark {
+      width: 31px;
+      height: 31px;
+      object-fit: contain;
+    }
+
+    .contact-nav-link {
+      margin-left: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 9px 18px;
+      color: var(--gold-light);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(201, 164, 92, 0.3);
+      border-radius: 0;
+      font-size: 0.78rem;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      transition:
+        background 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease,
+        transform 180ms ease;
+    }
+
+    .about-nav-link {
+      margin-left: auto;
+    }
+
+    .contact-nav-link:hover {
+      background: rgba(201, 164, 92, 0.09);
+      border-color: rgba(201, 164, 92, 0.65);
+      color: #fff0c8;
+      transform: translateY(-2px);
+    }
+
+    .contact-nav-link:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 4px;
+    }
+
+    main {
+      width: min(100% - 44px, var(--content-width));
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(32px, 6vw, 90px);
+      padding: 150px 0 100px;
+    }
+
+    .hero-content {
+      flex: 1 1 0;
+      width: min(760px, 62%);
+      animation: rise-in 900ms ease both;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 25px;
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    h1 {
+      max-width: 850px;
+      color: var(--white);
+      font-size: clamp(3.2rem, 8.5vw, 7.4rem);
+      font-weight: 650;
+      letter-spacing: -0.065em;
+      line-height: 0.98;
+    }
+
+    h1 span {
+      display: block;
+      background: linear-gradient(
+        105deg,
+        #ffffff 0%,
+        #fff8df 18%,
+        #ffcb00 48%,
+        #fff1a8 62%,
+        #d99b00 78%,
+        #ffcb00 100%
+      );
+      background-size: 220% 100%;
+      background-position: 0% 50%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      filter: drop-shadow(0 2px 16px rgba(255, 203, 0, 0.13));
+      animation: gold-shimmer 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes gold-shimmer {
+      from { background-position: 0% 50%; }
+      to { background-position: 100% 50%; }
+    }
+
+    .hero-description {
+      max-width: 570px;
+      margin-top: 30px;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      line-height: 1.85;
+    }
+
+    .hero-rule {
+      width: 86px;
+      height: 2px;
+      margin-top: 42px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .about-section {
+      padding: 90px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .about-content {
+      width: min(100%, 1050px);
+      margin: 0 auto;
+    }
+
+    .about-intro {
+      position: relative;
+      padding: clamp(32px, 6vw, 70px);
+      margin-bottom: 28px;
+      background: linear-gradient(
+        135deg,
+        rgba(17, 16, 13, 0.93),
+        rgba(8, 8, 8, 0.78)
+      );
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.22);
+      overflow: hidden;
+    }
+
+    .about-intro::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold),
+        transparent
+      );
+    }
+
+    .about-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    .about-eyebrow::before {
+      content: "";
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .about-main-title {
+      margin-top: 22px;
+      color: var(--white);
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 650;
+      letter-spacing: -0.055em;
+      line-height: 1.05;
+    }
+
+    .about-motto {
+      margin-top: 12px;
+      color: var(--gold-light);
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      font-weight: 550;
+      letter-spacing: 0.02em;
+    }
+
+    .about-intro-copy {
+      max-width: 790px;
+      margin-top: 30px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.9;
+    }
+
+    .about-intro-copy p + p {
+      margin-top: 17px;
+    }
+
+    .about-emphasis {
+      margin-top: 28px;
+      padding: 18px 22px;
+      border-left: 2px solid var(--gold);
+      background: rgba(201, 164, 92, 0.055);
+      color: var(--gold-light);
+      font-size: 1.05rem;
+      font-weight: 550;
+      line-height: 1.7;
+    }
+
+    .about-block {
+      position: relative;
+      padding: clamp(28px, 5vw, 48px);
+      margin-bottom: 22px;
+      background: linear-gradient(
+        135deg,
+        rgba(17, 16, 13, 0.91),
+        rgba(8, 8, 8, 0.75)
+      );
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.16);
+    }
+
+    .about-block-header {
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .about-number {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 750;
+      letter-spacing: 0.24em;
+    }
+
+    .about-block-title {
+      color: var(--white);
+      font-size: clamp(1.75rem, 3.5vw, 2.6rem);
+      font-weight: 550;
+      letter-spacing: -0.045em;
+      line-height: 1.15;
+    }
+
+    .about-block-subtitle {
+      margin-top: 9px;
+      color: var(--gold-light);
+      font-size: 1.02rem;
+      font-weight: 550;
+      letter-spacing: 0.02em;
+    }
+
+    .about-text {
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.9;
+    }
+
+    .about-text p + p {
+      margin-top: 17px;
+    }
+
+    .about-text strong {
+      color: var(--white);
+      font-weight: 650;
+    }
+
+    .about-statement {
+      margin-top: 24px;
+      padding: 18px 22px;
+      background: rgba(201, 164, 92, 0.055);
+      border-left: 2px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.75;
+    }
+
+    .about-list {
+      display: grid;
+      gap: 13px;
+      margin-top: 22px;
+      list-style: none;
+    }
+
+    .about-list li {
+      position: relative;
+      padding: 0 0 0 25px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    .about-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 11px;
+      width: 7px;
+      height: 7px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    .about-list strong {
+      color: var(--white);
+      font-weight: 650;
+    }
+
+    .about-subheading {
+      margin-top: 26px;
+      margin-bottom: 9px;
+      color: var(--gold-light);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.045em;
+    }
+
+    .belief-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+      margin-top: 24px;
+    }
+
+    .belief-card {
+      padding: 20px 21px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(201, 164, 92, 0.16);
+      transition:
+        background 180ms ease,
+        border-color 180ms ease,
+        transform 180ms ease;
+    }
+
+    .belief-card:hover {
+      background: rgba(201, 164, 92, 0.055);
+      border-color: rgba(201, 164, 92, 0.42);
+      transform: translateY(-2px);
+    }
+
+    .belief-card h4 {
+      color: var(--gold-light);
+      font-size: 0.84rem;
+      font-weight: 750;
+      letter-spacing: 0.1em;
+    }
+
+    .belief-card p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.75;
+    }
+
+    .product-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 24px;
+      padding: 13px 22px;
+      color: var(--gold-light);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(201, 164, 92, 0.4);
+      font-size: 0.82rem;
+      font-weight: 650;
+      letter-spacing: 0.04em;
+      transition:
+        transform 180ms ease,
+        background 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease;
+    }
+
+    .product-link:hover {
+      transform: translateY(-3px);
+      background: rgba(201, 164, 92, 0.09);
+      border-color: rgba(201, 164, 92, 0.7);
+      color: #fff0c8;
+    }
+
+    .product-link:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 4px;
+    }
+
+    .steam-icon {
+      width: 19px;
+      height: 19px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .product-image-link {
+      display: block;
+      width: min(100%, 430px);
+      margin-top: 14px;
+      border: 1px solid rgba(201, 164, 92, 0.3);
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      transition:
+        transform 180ms ease,
+        border-color 180ms ease;
+    }
+
+    .product-image-link:hover {
+      transform: translateY(-2px);
+      border-color: rgba(201, 164, 92, 0.65);
+    }
+
+    .product-image {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .about-conclusion {
+      padding: clamp(35px, 6vw, 65px);
+      margin-top: 28px;
+      text-align: center;
+      background: linear-gradient(
+        135deg,
+        rgba(17, 16, 13, 0.95),
+        rgba(8, 8, 8, 0.82)
+      );
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.2);
+    }
+
+    .about-conclusion h2 {
+      color: var(--white);
+      font-size: clamp(1.8rem, 4.5vw, 3.3rem);
+      font-weight: 650;
+      letter-spacing: -0.045em;
+    }
+
+    .about-conclusion p {
+      max-width: 700px;
+      margin: 20px auto 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.9;
+    }
+
+    .about-conclusion .conclusion-motto {
+      color: var(--gold-light);
+      font-weight: 650;
+    }
+
+    .contact-section {
+      padding: 90px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .contact-panel {
+      width: min(100% - 44px, var(--content-width));
+      margin: 0 auto;
+      padding: clamp(32px, 5vw, 58px);
+      background: linear-gradient(135deg, rgba(17, 16, 13, 0.91), rgba(8, 8, 8, 0.66));
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.22);
+      text-align: center;
+    }
+
+    .contact-label {
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+    }
+
+    .contact-title {
+      margin-top: 14px;
+      color: var(--white);
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      font-weight: 550;
+      letter-spacing: -0.04em;
+    }
+
+    .contact-copy {
+      max-width: 570px;
+      margin: 14px auto 0;
+      color: var(--muted);
+    }
+
+    .contact-email {
+      display: block;
+      margin-top: 25px;
+      color: var(--gold-light);
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-email-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 24px;
+      padding: 12px 24px;
+      color: var(--gold-light);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(201, 164, 92, 0.35);
+      border-radius: 0;
+      font-size: 0.82rem;
+      font-weight: 650;
+      letter-spacing: 0.04em;
+      transition:
+        transform 180ms ease,
+        background 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease;
+    }
+
+    .contact-email-button:hover {
+      transform: translateY(-3px);
+      background: rgba(201, 164, 92, 0.09);
+      border-color: rgba(201, 164, 92, 0.65);
+      color: #fff0c8;
+    }
+
+    .contact-email-button:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 4px;
+    }
+
+    .site-footer {
+      padding: 34px 22px;
+      border-top: 1px solid var(--line);
+      background: rgba(5, 5, 5, 0.72);
+      text-align: center;
+    }
+
+    .footer-brand {
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      font-weight: 750;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .footer-motto {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+    }
+
+    .social-bar {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 20;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+      background: rgba(7, 7, 7, 0.82);
+      border-top: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .social-link {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 15px;
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(201, 164, 92, 0.18);
+      border-radius: 0;
+      font-size: 0.78rem;
+      font-weight: 650;
+      letter-spacing: 0.03em;
+      transition:
+        transform 180ms ease,
+        background 180ms ease,
+        border-color 180ms ease;
+    }
+
+    .social-link:hover {
+      transform: translateY(-3px);
+      background: rgba(201, 164, 92, 0.09);
+      border-color: rgba(201, 164, 92, 0.55);
+    }
+
+    .social-icon {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .social-link:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 4px;
+    }
+
+    @keyframes rise-in {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .site-header {
+        height: 70px;
+      }
+
+      .brand {
+        font-size: 0.98rem;
+      }
+
+      .contact-nav-link {
+        padding: 8px 13px;
+        font-size: 0.72rem;
+      }
+
+      .about-nav-link {
+        margin-left: auto;
+      }
+
+      .hero {
+        min-height: 92svh;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 125px;
+      }
+
+      .hero-content {
+        width: 100%;
+      }
+
+      .about-section {
+        padding: 58px 0;
+      }
+
+      .about-intro,
+      .about-block {
+        padding: 28px 23px;
+      }
+
+      .belief-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-text {
+        font-size: 0.92rem;
+      }
+
+      .contact-section {
+        padding: 58px 0;
+      }
+
+      .contact-panel {
+        width: min(100% - 44px, var(--content-width));
+      }
+
+      body {
+        background-attachment: scroll;
+      }
+
+      .social-bar {
+        gap: 8px;
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      }
+
+      .social-link {
+        width: 42px;
+        height: 42px;
+        min-height: 42px;
+        padding: 0;
+      }
+
+      .social-link span {
+        display: none;
+      }
+
+      .social-icon {
+        width: 20px;
+        height: 20px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .social-bar {
+        gap: 4px;
+        padding-left: 8px;
+        padding-right: 8px;
+      }
+
+      .social-link {
+        width: 36px;
+        height: 36px;
+        min-height: 36px;
+      }
+
+      .social-icon {
+        width: 18px;
+        height: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body id="top">
+  <header class="site-header">
+    <button class="brand" type="button" aria-label="Glorybyte — back to top"
+      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+      <img class="brand-mark" src="assets/GlorybyteLogo_OpaqueLQ.png" alt=""
+        onerror="this.style.display='none'">
+      <span>Glorybyte</span>
+    </button>
+
+    <a class="contact-nav-link about-nav-link" href="#about">
+      About
+    </a>
+
+    <a class="contact-nav-link" href="#contact">
+      Contact us
+    </a>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-content">
+        <p class="eyebrow">Independent technology company</p>
+        <h1>One standard:<span>Excellence.</span></h1>
+        <div class="hero-rule" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <section class="about-section" id="about" aria-labelledby="about-title">
+    <div class="about-content">
+
+      <header class="about-intro">
+        <p class="about-eyebrow">ABOUT GLORYBYTE</p>
+
+        <h2 class="about-main-title" id="about-title">Glorybyte</h2>
+
+        <p class="about-motto">One standard: Excellence.</p>
+
+        <div class="about-intro-copy">
+          <p>
+            Glorybyte is an independent Romanian technology company founded on September 6, 2025, by David-Stefan Horecica.
+          </p>
+
+          <p>
+            Built around a simple but demanding philosophy, Glorybyte exists to create products that stand out through quality, originality, creativity and attention to detail.
+          </p>
+
+          <p>
+            Our primary focus is video game development, with ambitions to expand into other areas of technology in the future.
+          </p>
+
+          <p>
+            We believe that technology should be more than functional, and entertainment should be more than something to pass the time.
+          </p>
+        </div>
+
+        <div class="about-emphasis">
+          Every product should have a purpose, an identity and, most importantly, a soul.
+        </div>
+      </header>
+
+      <article class="about-block">
+        <header class="about-block-header">
+          <span class="about-number">01 / OUR STORY</span>
+          <h3 class="about-block-title">Built on conviction.</h3>
+        </header>
+
+        <div class="about-text">
+          <p>
+            Glorybyte was founded with a dissatisfaction with the direction much of the modern gaming industry has taken.
+          </p>
+
+          <p>
+            Too many games feel repetitive, rushed, uninspired or designed around monetization rather than the people playing them. Creativity is often sacrificed for market trends, and quality can become secondary to release schedules and financial targets.
+          </p>
+
+          <p>We believe things can be different.</p>
+
+          <p>
+            Glorybyte was established to pursue a different standard: creating products with genuine care, meaningful design and an uncompromising commitment to quality.
+          </p>
+
+          <p>The name itself reflects this identity.</p>
+
+          <p>
+            <strong>GLORY</strong> represents strength, honor, determination, conviction and the refusal to compromise on what matters.
+          </p>
+
+          <p>
+            <strong>BYTE</strong> represents technology, digital products and the world in which we create.
+          </p>
+
+          <p>
+            Together, they represent what Glorybyte aims to become: a technology company with strong principles and the determination to uphold them.
+          </p>
+        </div>
+      </article>
+
+      <article class="about-block">
+        <header class="about-block-header">
+          <span class="about-number">02 / OUR PHILOSOPHY</span>
+          <h3 class="about-block-title">Quality above quantity.</h3>
+        </header>
+
+        <div class="about-text">
+          <p>
+            We do not believe that more content automatically means a better product.
+          </p>
+
+          <p>
+            A game does not need hundreds of features, an enormous map or countless hours of gameplay to be enjoyable. Every feature should have a reason to exist. Every mechanic should contribute to the experience.
+          </p>
+
+          <p>Even the smallest details matter.</p>
+
+          <p>
+            Menus should feel satisfying. Sounds should feel right. Controls should be responsive. Gameplay should be enjoyable rather than repetitive or exhausting.
+          </p>
+
+          <p>
+            We want people to play our games because they genuinely enjoy them, not because they feel obligated to finish them.
+          </p>
+
+          <p>A product should never feel like a chore.</p>
+
+          <p>
+            We would rather release one exceptional game than several mediocre ones. We would rather take additional time, reduce the scope or even cancel a project than release something that does not meet our standards.
+          </p>
+        </div>
+
+        <div class="about-statement">
+          A release date is not more important than the quality of the release.
+        </div>
+      </article>
+
+      <article class="about-block">
+        <header class="about-block-header">
+          <span class="about-number">03 / OUR STANDARD</span>
+          <h3 class="about-block-title">Excellence in every detail.</h3>
+        </header>
+
+        <div class="about-text">
+          <p>
+            We approach game development as a complete experience. No single aspect should be treated as unimportant.
+          </p>
+
+          <p>Our standards extend across:</p>
+        </div>
+
+        <ul class="about-list">
+          <li><strong>Gameplay:</strong> Mechanics should be enjoyable, meaningful, responsive and satisfying.</li>
+          <li><strong>Performance:</strong> Products should run reliably and efficiently.</li>
+          <li><strong>Visuals:</strong> Graphics and artistic direction should contribute to a coherent identity.</li>
+          <li><strong>Sound:</strong> Music, sound effects and audio design should complement the experience.</li>
+          <li><strong>Storytelling:</strong> When a project includes a story, it should be thoughtfully developed and meaningful.</li>
+          <li><strong>Originality:</strong> We value creative ideas, distinctive concepts and experimentation.</li>
+          <li><strong>Technical quality:</strong> We aim for highly polished releases, with thorough testing and no known critical issues.</li>
+        </ul>
+
+        <div class="about-text" style="margin-top: 24px;">
+          <p>
+            We do not consider a product finished simply because it launches or technically works.
+          </p>
+
+          <p>It must deliver an experience worth having.</p>
+
+          <p>
+            We cannot promise that software will never contain a bug. We can promise that quality, testing, maintenance and responsibility matter to us.
+          </p>
+        </div>
+      </article>
+
+      <article class="about-block">
+        <header class="about-block-header">
+          <span class="about-number">04 / OUR PLAYERS</span>
+          <h3 class="about-block-title">The experience comes first.</h3>
+        </header>
+
+        <div class="about-text">
+          <p>Players are not simply customers or numbers.</p>
+
+          <p>
+            They are the people who give our products meaning. Without them, there would be no reason to create games in the first place.
+          </p>
+
+          <p>We believe in treating players with respect through:</p>
+        </div>
+
+        <ul class="about-list">
+          <li>Fair and transparent pricing.</li>
+          <li>Honest communication.</li>
+          <li>Meaningful updates when appropriate.</li>
+          <li>Listening to constructive criticism and feedback.</li>
+          <li>Taking responsibility when something goes wrong.</li>
+          <li>Making purchasing and using our products as straightforward as possible.</li>
+        </ul>
+
+        <div class="about-text" style="margin-top: 24px;">
+          <p>We want people to feel that their purchase was worth it.</p>
+
+          <p>
+            If a release disappoints, we believe in acknowledging the problem, communicating openly and working toward a solution. Depending on the situation, that may include fixes, refunds or other appropriate compensation.
+          </p>
+
+          <p>We do not expect unconditional praise. Criticism is part of making better products.</p>
+
+          <p>Our goal is to earn trust, not demand it.</p>
+        </div>
+      </article>
+
+      <article class="about-block">
+        <header class="about-block-header">
+          <span class="about-number">05 / OUR APPROACH TO BUSINESS</span>
+          <h3 class="about-block-title">Principles over profit.</h3>
+        </header>
+
+        <div class="about-text">
+          <p>
+            Glorybyte is a business, and financial sustainability is necessary to continue developing and improving.
+          </p>
+
+          <p>
+            However, making money is not the reason we create products.
+          </p>
+
+          <p>
+            We want recognition and respect earned through the quality of our work. Revenue should support that mission, not dictate it.
+          </p>
+
+          <p>
+            We oppose business practices that exploit players or damage the experience, including:
+          </p>
+        </div>
+
+        <ul class="about-list">
+          <li>Pay-to-win mechanics.</li>
+          <li>Loot boxes and predatory monetization.</li>
+          <li>Unnecessary microtransactions.</li>
+          <li>Artificially restricting experiences to encourage additional spending.</li>
+          <li>Rushing unfinished products to meet financial deadlines.</li>
+          <li>Compromising quality to increase profit.</li>
+        </ul>
+
+        <div class="about-text" style="margin-top: 24px;">
+          <p>We believe in fair pricing and aim to keep our products accessible.</p>
+
+          <p>
+            We also favor providing meaningful additional content without charging players whenever reasonably possible.
+          </p>
+
+          <p>
+            We will not sacrifice our principles simply because doing so might be more profitable.
+          </p>
+        </div>
+
+        <div class="about-statement">
+          If success requires abandoning everything Glorybyte stands for, it is not the kind of success we want.
+        </div>
+      </article>
+
+      <article class="about-block">
+        <header class="about-block-header">
+          <span class="about-number">06 / CREATIVITY & DEVELOPMENT</span>
+          <h3 class="about-block-title">Different ideas. One standard.</h3>
+        </header>
+
+        <div class="about-text">
+          <p>
+            We are not committed to a single genre, formula or style.
+          </p>
+
+          <p>
+            Glorybyte is open to developing different kinds of games, exploring unconventional concepts and experimenting with ideas that do not necessarily follow industry trends.
+          </p>
+
+          <p>
+            We value originality, but originality alone is not enough. An unusual idea must still result in an enjoyable and well-developed product.
+          </p>
+
+          <p>
+            Our development is carried out in-house. We want to maintain control over the creative and technical direction of our projects and take responsibility for what we release.
+          </p>
+
+          <p>
+            We do not want to make games simply because a particular genre is popular or because another company has found commercial success with it.
+          </p>
+
+          <p>We want to make games because we believe in the ideas behind them.</p>
+        </div>
+      </article>
+
+      <article class="about-block">
+        <header class="about-block-header">
+          <span class="about-number">07 / OUR FIRST RELEASE</span>
+          <h3 class="about-block-title">The beginning of something bigger.</h3>
+        </header>
+
+        <div class="about-text">
+          <p>
+            Glorybyte's first released product is <strong>Terminal Cursor</strong>, a video game released on Steam on June 3, 2026.
+          </p>
+
+          <p>
+            It represents the beginning of Glorybyte's journey as a game development company.
+          </p>
+
+          <p>
+            Every project is an opportunity to improve, learn and establish a stronger foundation for the products that follow.
+          </p>
+
+          <p>
+            We intend to keep building, refining our approach and raising our standards with every release.
+          </p>
+        </div>
+
+        <a class="product-image-link"
+           href="https://store.steampowered.com/app/4733700/Terminal_Cursor/"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="View Terminal Cursor on Steam">
+          <img class="product-image"
+               src="https://shared.steamstatic.com/store_item_assets/steam/apps/4733700/39e7c94644d42f1bcab9e296d2ee2bf34dfd9a0e/library_capsule_2x.jpg?t=1779216802"
+               alt="Terminal Cursor on Steam">
+        </a>
+      </article>
+
+      <article class="about-block">
+        <header class="about-block-header">
+          <span class="about-number">08 / OUR BELIEFS</span>
+          <h3 class="about-block-title">What we stand for.</h3>
+          <p class="about-block-subtitle">Our identity is built around a set of principles that guide our decisions.</p>
+        </header>
+
+        <div class="belief-grid">
+          <div class="belief-card">
+            <h4>EXCELLENCE</h4>
+            <p>We aim to deliver products that meet a high standard of quality in every important aspect.</p>
+          </div>
+
+          <div class="belief-card">
+            <h4>INTEGRITY</h4>
+            <p>We stand behind our decisions, communicate honestly and take responsibility for our work.</p>
+          </div>
+
+          <div class="belief-card">
+            <h4>CREATIVITY</h4>
+            <p>We encourage experimentation, original ideas and different approaches to technology and entertainment.</p>
+          </div>
+
+          <div class="belief-card">
+            <h4>ORIGINALITY</h4>
+            <p>We do not want to follow formulas simply because they are popular. We want our products to have their own identity.</p>
+          </div>
+
+          <div class="belief-card">
+            <h4>RESPECT</h4>
+            <p>We respect the people who purchase, play, use and support our products.</p>
+          </div>
+
+          <div class="belief-card">
+            <h4>RESPONSIBILITY</h4>
+            <p>We acknowledge mistakes, address problems and understand that releasing a product comes with obligations.</p>
+          </div>
+
+          <div class="belief-card">
+            <h4>CONVICTION</h4>
+            <p>We maintain our principles even when doing so is difficult, inconvenient or financially disadvantageous.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="about-block">
+        <header class="about-block-header">
+          <span class="about-number">09 / OUR PRINCIPLES & CONVICTIONS</span>
+          <h3 class="about-block-title">Creating with purpose.</h3>
+        </header>
+
+        <div class="about-text">
+          <p>
+            Glorybyte is founded on personal convictions as well as professional standards.
+          </p>
+
+          <p>
+            We believe that creativity comes with responsibility. We do not intend to develop products that glorify evil or mock God.
+          </p>
+
+          <p>
+            We want our work to reflect our principles rather than abandon them for attention, popularity or profit.
+          </p>
+
+          <p>
+            We believe that a company should have the courage to stand behind what it creates and the discipline to reject opportunities that conflict with its identity.
+          </p>
+        </div>
+      </article>
+
+      <article class="about-block">
+        <header class="about-block-header">
+          <span class="about-number">10 / THE FUTURE</span>
+          <h3 class="about-block-title">Bigger ambitions. The same standard.</h3>
+        </header>
+
+        <div class="about-text">
+          <p>
+            Glorybyte is currently an independently founded company with a primary focus on video game development.
+          </p>
+
+          <p>
+            However, our ambitions extend beyond games.
+          </p>
+
+          <p>
+            We envision Glorybyte becoming an internationally recognized technology brand, eventually growing into a larger development organization with talented people working together across different fields.
+          </p>
+
+          <p>Our long-term ambitions include:</p>
+        </div>
+
+        <div class="about-subheading">EXPANDING GAME DEVELOPMENT</div>
+        <div class="about-text">
+          <p>Creating more ambitious, distinctive and memorable games across different genres.</p>
+        </div>
+
+        <div class="about-subheading">SOFTWARE DEVELOPMENT</div>
+        <div class="about-text">
+          <p>Expanding into software and other digital products that solve problems and provide genuine value.</p>
+        </div>
+
+        <div class="about-subheading">A BROADER TECHNOLOGY ECOSYSTEM</div>
+        <div class="about-text">
+          <p>Exploring new areas of technology and developing products that work together.</p>
+        </div>
+
+        <div class="about-subheading">OPERATING SYSTEM DEVELOPMENT</div>
+        <div class="about-text">
+          <p>
+            One of our long-term ambitions is to explore an operating system capable of running applications designed for Windows, Linux and macOS natively, bringing different software ecosystems together.
+          </p>
+
+          <p>
+            This is an ambitious vision, not a current product or a promise of existing technical capability.
+          </p>
+
+          <p>
+            We understand that reaching these goals will require time, resources, expertise and substantial development.
+          </p>
+
+          <p>
+            But ambition should never mean abandoning the standards that made the company worth building.
+          </p>
+        </div>
+      </article>
+
+      <article class="about-block">
+        <header class="about-block-header">
+          <span class="about-number">11 / THE PEOPLE BEHIND GLORYBYTE</span>
+          <h3 class="about-block-title">Independent by origin. Ambitious by nature.</h3>
+        </header>
+
+        <div class="about-text">
+          <p>
+            Glorybyte was founded by David-Stefan Horecica in Romania on September 6, 2025.
+          </p>
+
+          <p>
+            The company began as a solo-founded independent venture, with its development, creative direction and ambitions driven by its founder.
+          </p>
+
+          <p>
+            As Glorybyte grows, we envision building a professional team of talented developers and creators who share a commitment to quality, responsibility and originality.
+          </p>
+
+          <p>
+            We believe in maintaining a clear creative direction while welcoming constructive discussion, technical criticism and ideas that help improve our work.
+          </p>
+
+          <p>Growth should strengthen the company's identity, not dilute it.</p>
+        </div>
+      </article>
+
+      <article class="about-block">
+        <header class="about-block-header">
+          <span class="about-number">12 / OUR PROMISE</span>
+          <h3 class="about-block-title">We will not sell out.</h3>
+        </header>
+
+        <div class="about-text">
+          <p>
+            We cannot promise that every product will be perfect, that every project will succeed or that every decision will be easy.
+          </p>
+
+          <p>
+            But we can establish the principles by which we intend to operate.
+          </p>
+        </div>
+
+        <ul class="about-list">
+          <li>We will not knowingly release unfinished products simply to meet a deadline.</li>
+          <li>We will not sacrifice the player experience for additional revenue.</li>
+          <li>We will not abandon originality just to follow a trend.</li>
+          <li>We will not ignore legitimate criticism.</li>
+          <li>We will not pretend that mistakes never happen.</li>
+          <li>And we will not compromise the identity of Glorybyte for short-term success.</li>
+        </ul>
+
+        <div class="about-text" style="margin-top: 24px;">
+          <p>
+            We would rather take longer, create less or walk away from an opportunity than knowingly put our name on something that violates our standards.
+          </p>
+        </div>
+
+        <div class="about-statement">
+          That is the conviction behind Glorybyte.
+        </div>
+      </article>
+
+      <div class="about-conclusion">
+        <h2>ONE STANDARD: EXCELLENCE.</h2>
+
+        <p>
+          Glorybyte is more than a name. It is a commitment to the quality of what we create and the principles behind it.
+        </p>
+
+        <p>
+          We are here to build games and technology that people can genuinely appreciate, enjoy and trust.
+        </p>
+
+        <p class="conclusion-motto">
+          The journey is only beginning.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact" aria-labelledby="contact-title">
+    <div class="contact-panel">
+      <p class="contact-label">LET'S TALK</p>
+
+      <h2 class="contact-title" id="contact-title">We are listening.</h2>
+
+      <p class="contact-copy">
+        Have a question about Glorybyte or one of our products? Interested in working with us, discussing a partnership, or simply getting in touch?
+      </p>
+
+      <p class="contact-copy">
+        We welcome genuine questions, constructive feedback and serious business inquiries.
+      </p>
+
+      <a class="contact-email" href="mailto:contact.glorybyte@gmail.com">
+        contact.glorybyte@gmail.com
+      </a>
+
+      <a class="contact-email-button"
+         href="mailto:contact.glorybyte@gmail.com">
+        Send us an email
+      </a>
+    </div>
+  </section>
+
+  <nav class="social-bar" aria-label="Glorybyte social media">
+
+    <a class="social-link"
+       href="https://www.youtube.com/@Glorybyte"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Glorybyte on YouTube">
+      <img class="social-icon"
+           src="https://cdn.simpleicons.org/youtube/FF0033"
+           alt="">
+      <span>YouTube</span>
+    </a>
+
+    <a class="social-link"
+       href="https://www.tiktok.com/@glorybyte"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Glorybyte on TikTok">
+      <img class="social-icon"
+           src="https://cdn.simpleicons.org/tiktok/25F4EE"
+           alt="">
+      <span>TikTok</span>
+    </a>
+
+    <a class="social-link"
+       href="https://www.instagram.com/glorybyteofficial"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Glorybyte on Instagram">
+      <img class="social-icon"
+           src="https://cdn.simpleicons.org/instagram/E4405F"
+           alt="">
+      <span>Instagram</span>
+    </a>
+
+    <a class="social-link"
+       href="https://x.com/glorybytecorp"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Glorybyte on X">
+      <img class="social-icon"
+           src="https://cdn.simpleicons.org/x/FFFFFF"
+           alt="">
+      <span>X</span>
+    </a>
+
+    <a class="social-link"
+       href="https://glorybyte.itch.io/"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Glorybyte on itch.io">
+      <img class="social-icon"
+           src="https://cdn.simpleicons.org/itchdotio/FA5C5C"
+           alt="">
+      <span>Itch.io</span>
+    </a>
+
+    <a class="social-link"
+       href="https://gamejolt.com/@Glorybyte"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Glorybyte on Game Jolt">
+      <img class="social-icon"
+           src="https://cdn.simpleicons.org/gamejolt/CCFF00"
+           alt="">
+      <span>Game Jolt</span>
+    </a>
+
+  </nav>
+
+</body>
+</html>
