@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="google-site-verification" content="XCpH3bLYjW7CHkaiWuSXK-fGAU-gDMNeR4ZRJHDC2gA" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#090909">
   <meta name="description" content="Glorybyte — One standard: Excellence.">
   <title>Glorybyte | One standard: Excellence.</title>
+  <link rel="icon" href="icon.ico" type="image/x-icon">
 
   <style>
     :root {
@@ -131,12 +133,12 @@
     }
 
     .hero {
-      min-height: 100svh;
+      min-height: 76svh;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: clamp(32px, 6vw, 90px);
-      padding: 150px 0 100px;
+      padding: 120px 0 65px;
     }
 
     .hero-content {
@@ -294,6 +296,36 @@
       color: var(--muted);
       font-size: 1rem;
       line-height: 1.9;
+    }
+
+    .founder-portrait {
+      float: right;
+      width: clamp(110px, 13vw, 128px);
+      margin: 0 0 14px 24px;
+      text-align: center;
+    }
+
+    .founder-portrait img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border: 1px solid rgba(201, 164, 92, 0.4);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .founder-portrait figcaption {
+      margin-top: 8px;
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 650;
+      line-height: 1.4;
+    }
+
+    .about-intro-copy::after {
+      content: "";
+      display: block;
+      clear: both;
     }
 
     .about-intro-copy p + p {
@@ -738,11 +770,11 @@
       }
 
       .hero {
-        min-height: 92svh;
+        min-height: 75svh;
         flex-direction: column;
         align-items: flex-start;
         justify-content: center;
-        padding-top: 125px;
+        padding: 100px 0 60px;
       }
 
       .hero-content {
@@ -756,6 +788,11 @@
       .about-intro,
       .about-block {
         padding: 28px 23px;
+      }
+
+      .founder-portrait {
+        width: clamp(92px, 24vw, 112px);
+        margin-left: 16px;
       }
 
       .belief-grid {
@@ -871,8 +908,14 @@
         <p class="about-motto">One standard: Excellence.</p>
 
         <div class="about-intro-copy">
+
+          <figure class="founder-portrait">
+            <img src="CEO.png" alt="David-Ștefan Horecica, founder of Glorybyte">
+            <figcaption>David-Ștefan Horecica</figcaption>
+          </figure>
+
           <p>
-            Glorybyte is an independent Romanian technology company founded on September 16, 2025, by David-Stefan Horecica.
+            Glorybyte is an independent Romanian technology company founded on September 16, 2025, by David-Ștefan Horecica.
           </p>
 
           <p>
@@ -1293,7 +1336,7 @@
 
         <div class="about-text">
           <p>
-            Glorybyte was founded by David-Stefan Horecica in Romania on September 16, 2025.
+            Glorybyte was founded by David-Ștefan Horecica in Romania on September 16, 2025.
           </p>
 
           <p>
